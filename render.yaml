@@ -1,0 +1,21 @@
+# Blueprint de Render para la API (https://render.com/docs/blueprint-spec)
+services:
+  - type: web
+    name: planificacion-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false # se completa a mano con la conexión de MongoDB Atlas
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false # la dirección de la web en Vercel
+      - key: DT_EMAIL
+        sync: false # el email con el que el DT va a crear su cuenta
